@@ -1,0 +1,12 @@
+# Build-Ausgabe
+app/build/
+app/CleanDesktop.apk
+*.idsig
+
+# Signatur-Schluessel NIE hochladen
+*.keystore
+*.jks
+
+# vom Installations-Skript heruntergeladen
+install/platform-tools/
+install/*.zip

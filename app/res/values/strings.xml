@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watcher_desc">Leitet die Home-Taste auf CleanDesktop um, statt auf den Amazon-Startbildschirm.</string>
+</resources>
