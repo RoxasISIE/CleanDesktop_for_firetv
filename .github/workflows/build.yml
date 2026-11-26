@@ -7,7 +7,6 @@
 # Settings → Secrets and variables → Actions zwei Secrets anlegen:
 #   KEYSTORE_BASE64   = der Keystore als Base64-Text
 #   KEYSTORE_PASSWORD = das Passwort des Keystores
-# (in diesem Repo heissen sie SECRET1 und SECRET2 - beides wird akzeptiert)
 name: APK bauen
 
 on:
@@ -38,8 +37,8 @@ jobs:
 
       - name: Signatur-Schlüssel
         env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 || secrets.SECRET1 }}
-          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD || secrets.SECRET2 || 'darkhome' }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD || 'darkhome' }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             # Leerzeichen, Zeilenumbrueche und Anfuehrungszeichen vom Einfuegen entfernen
@@ -60,7 +59,7 @@ jobs:
 
       - name: APK bauen
         env:
-          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD || secrets.SECRET2 || 'darkhome' }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD || 'darkhome' }}
         run: bash app/build.sh
 
       - uses: actions/upload-artifact@v4
